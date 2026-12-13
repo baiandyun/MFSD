@@ -1,0 +1,64 @@
+[gd_resource type="Theme" format=3 uid="uid://bsa3alweettgn"]
+
+[ext_resource type="SystemFont" uid="uid://djbyoaivske37" path="res://Background_resource/gal_test/ui_font.tres" id="1_1vrel"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i1tfb"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3vdsc"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvn8x"]
+bg_color = Color(1, 1, 1, 0.2509804)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ji81t"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rkbv0"]
+bg_color = Color(1, 1, 1, 0.36078432)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vrel"]
+content_margin_left = 28.0
+content_margin_top = 26.0
+content_margin_right = 28.0
+content_margin_bottom = 26.0
+bg_color = Color(0, 0, 0, 0.6509804)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_disabled_color = Color(1, 1, 1, 0.36078432)
+Button/colors/font_shadow_color = Color(0.039215688, 0.05882353, 0.11764706, 0.72156864)
+Button/constants/font_shadow_offset_y = 3
+Button/constants/font_shadow_outline_size = 8
+Button/font_sizes/font_size = 36
+Button/fonts/font = ExtResource("1_1vrel")
+Button/styles/disabled = SubResource("StyleBoxFlat_i1tfb")
+Button/styles/focus = SubResource("StyleBoxFlat_3vdsc")
+Button/styles/hover = SubResource("StyleBoxFlat_qvn8x")
+Button/styles/normal = SubResource("StyleBoxFlat_ji81t")
+Button/styles/pressed = SubResource("StyleBoxFlat_rkbv0")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_shadow_color = Color(0.039215688, 0.05882353, 0.11764706, 0.72156864)
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 3
+Label/constants/shadow_outline_size = 8
+Label/font_sizes/font_size = 36
+Label/fonts/font = ExtResource("1_1vrel")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_1vrel")

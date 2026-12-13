@@ -1,0 +1,81 @@
+# ===========================================================================
+#  终端窗口（`@term`）的独立演示 —— 改 `story_director.gd` 的 `const CHAPTER`
+#  指到这里，按 F5 就能看，不用把第一章从头点一遍。
+# ---------------------------------------------------------------------------
+# 这段就是 chapter01.txt 结尾那段（总控电脑）的照搬，没有剧情上下文。
+# 时间点全在剧本里：想改节奏改下面的 `@wait` / `dur=`，不用动代码。
+# ===========================================================================
+
+# 先垫一张背景，让对话框切到 OLD 版面（真实剧情里进终端前就是在监控室里）——
+# 不垫的话开头是黑屏段，对话框会停在开场那套白线版面，样子对不上。
+@bg monitoring_room-1-0.2
+
+# 进电脑画面前先收框，切完停 1s（和正文里的写法一致）。
+@hidebox
+@term open dur=0.5
+@wait 1.0
+
+GZ: 诶，好像打开了...
+
+GZ: 我看看能不能操作...
+
+@hidebox
+@wait 1.0
+
+# —— 点动画：`.` / `..` / `...` 循环 5 秒。
+@term dots Waiting missions...
+@wait 5.0
+
+# —— 这一行出来后再停 3 秒，进度条才开始动。
+@term print downloading package...
+@wait 3.0
+
+# —— 20 秒走满，`success!` 另起一行。
+@term progress total=249.2 dur=20.0 done=success!
+
+# —— `success!` 之后再停 1 秒，才刷下一行。
+@wait 1.0
+@term dots go back to the previous level...
+@wait 5.0
+
+# —— 清屏后三行重启提示**一起**刷出来（`@term print` 不阻塞，连着写就是同屏）。
+@term clear
+@term print The system has just been restarted.
+@term print In order to prove it is not currently in remote control status.
+@term print You have to fill in 4 correct numbers within the appropriate time.
+@wait 2.0
+
+# —— 倒计时 10 秒，走到 0.0s 直接切进摩斯密码小游戏（失败只是重开一轮）。
+@term countdown dur=10.0
+@term clear
+@morse
+
+@wait 1.0
+@term dots Loading...
+@wait 5.0
+
+# —— 真正的读盘过程：计数行非线性往上涨，在 1229 处卡 1.2s，走满自动接 `success!`。
+@term dots waiting...
+@wait 3.0
+
+@term count total=3785 dur=15.0 stall_at=1229 stall=1.2
+@wait 2.0
+
+@term dots find system data...
+@wait 8.0
+
+# —— 淡红色的错误行；停 3s 让人看清。
+@term error ERROR : NOT FOUND DATA IN TIME
+@wait 3.0
+
+@term print about to enter read-only mode
+@wait 2.0
+
+# —— 再来一次 5 秒倒计时（走到 0.0s 自动往下走）。
+@term countdown dur=5.0
+
+# —— 倒计时到 0 → 切到**文件管理器**（`con_files` / `ex_files`）。
+@term close
+@files open
+
+@click
