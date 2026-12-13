@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dc1m7kfldgg4s"]
+
+[ext_resource type="Shader" uid="uid://cvrjqlmmffo6" path="res://shaders/water.gdshader" id="1_water"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_water")
+shader_parameter/deep_color = Color(0.045, 0.05, 0.065, 1)
+shader_parameter/shallow_color = Color(0.1, 0.12, 0.15, 1)
+shader_parameter/sky_color = Color(0.28, 0.38, 0.58, 1)
+shader_parameter/sun_color = Color(1, 0.955, 0.87, 1)
+shader_parameter/sun_dir = Vector3(0.3, 0.42, -0.85)
+shader_parameter/wave_speed = 1.0
+shader_parameter/normal_strength = 2.2
+shader_parameter/ripple_fade_start = 60.0
+shader_parameter/ripple_fade_end = 320.0
+shader_parameter/fresnel_power = 5.0
+shader_parameter/water_roughness = 0.04
+shader_parameter/sun_glint = 3.0
+shader_parameter/shallow_range = 260.0
+shader_parameter/water_alpha = 0.3
+shader_parameter/water_self_light = 0.26

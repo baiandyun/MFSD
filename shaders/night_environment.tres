@@ -1,0 +1,68 @@
+[gd_resource type="Environment" format=3 uid="uid://r23p3tpem73p"]
+
+[ext_resource type="Shader" uid="uid://ck5jkqq53ve10" path="res://shaders/night_sky.gdshader" id="1_nightsky"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nightsky"]
+shader = ExtResource("1_nightsky")
+shader_parameter/zenith_color = Color(0.012, 0.022, 0.06, 1)
+shader_parameter/horizon_color = Color(0.055, 0.09, 0.17, 1)
+shader_parameter/horizon_softness = 0.7
+shader_parameter/moon_dir = Vector3(0.3, 0.42, -0.85)
+shader_parameter/moon_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/moon_radius = 0.026
+shader_parameter/moon_brightness = 0.9
+shader_parameter/moon_glow = 0.45
+shader_parameter/crater_strength = 0.6
+shader_parameter/star_brightness = 1.2
+shader_parameter/star_density = 0.05
+shader_parameter/star_twinkle = 0.25
+shader_parameter/star_fade_height = 0.1
+shader_parameter/cloud_enabled = true
+shader_parameter/cloud_bottom = 900.0
+shader_parameter/cloud_top = 1900.0
+shader_parameter/cloud_coverage = 0.4
+shader_parameter/cloud_density = 0.95
+shader_parameter/cloud_scale = 0.0016
+shader_parameter/cloud_steps = 44
+shader_parameter/cloud_color = Color(0.26, 0.3, 0.38, 1)
+shader_parameter/cloud_shadow_color = Color(0.045, 0.058, 0.095, 1)
+shader_parameter/cloud_wind_speed = 0.0
+shader_parameter/cloud_light_power = 2.2
+shader_parameter/cirrus_enabled = false
+shader_parameter/cirrus_height = 3200.0
+shader_parameter/cirrus_coverage = 0.45
+shader_parameter/cirrus_strength = 0.22
+shader_parameter/cirrus_color = Color(0.52, 0.6, 0.76, 1)
+shader_parameter/spirit_enabled = true
+shader_parameter/spirit_color = Color(0.42, 0.62, 0.95, 1)
+shader_parameter/spirit_edge_color = Color(0.78, 0.9, 1, 1)
+shader_parameter/spirit_coverage = 0.18
+shader_parameter/spirit_brightness = 0.28
+shader_parameter/spirit_scale = 1.4
+shader_parameter/spirit_bottom = 3400.0
+shader_parameter/spirit_top = 6200.0
+shader_parameter/spirit_steps = 12
+
+[sub_resource type="Sky" id="Sky_night"]
+sky_material = SubResource("ShaderMaterial_nightsky")
+radiance_size = 2
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_night")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.06
+glow_hdr_threshold = 0.85
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.22
+volumetric_fog_albedo = Color(0.78, 0.85, 0.98, 1)
+volumetric_fog_emission = Color(0.06, 0.08, 0.12, 1)
+volumetric_fog_emission_energy = 1.4
+volumetric_fog_anisotropy = 0.3
+volumetric_fog_length = 300.0
+volumetric_fog_ambient_inject = 0.9
+volumetric_fog_sky_affect = 0.05
